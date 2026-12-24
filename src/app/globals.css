@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* Design tokens. Use these names in components, never raw hex values. */
+@theme {
+  --color-paper: #f3f5f8;
+  --color-ink: #22121b;
+  --color-wine: #7a1f3d;
+  --color-sky: #9ad4f0; /* on dark or as a fill, never for text on paper */
+  --color-muted: #5e5560;
+  --color-line: #d5d9e0; /* rules only: too faint for form control borders */
+
+  --radius-control: 8px; /* form controls and buttons. Artwork stays square */
+}
+
+@theme inline {
+  --font-display: var(--font-alexandria), sans-serif;
+  --font-sans: var(--font-plex), sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --focus: var(--color-wine);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  @media (width >= 48rem) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* Shared page width: 20 px side margin on mobile. */
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Dark sections switch the focus ring to sky so it stays visible. */
+@utility on-dark {
+  --focus: var(--color-sky);
+}
+
+/* Text links with a 44 px touch target and a 0.2 s underline change. */
+@utility text-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-wine);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/*
+ * The hero's opening movement: each name starts on the other's side and slides
+ * home, once per visit. 100cqw is the width of the row, 100% the name itself.
+ */
+.hero-names {
+  container-type: inline-size;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-hero-seen]) .hero-latin {
+    animation: hero-latin 1.1s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  html:not([data-hero-seen]) .hero-arabic {
+    animation: hero-arabic 1.1s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+}
+
+@keyframes hero-latin {
+  from {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}
+
+@keyframes hero-arabic {
+  from {
+    transform: translateX(calc(100% - 100cqw));
+  }
+}

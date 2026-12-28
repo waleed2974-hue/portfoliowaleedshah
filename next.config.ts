@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
     },
   },
   poweredByHeader: false,
+  devIndicators: { position: "top-right" }, // clear of the navigation bar
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

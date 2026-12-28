@@ -8,9 +8,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-wine bg-wine text-paper hover:border-ink hover:bg-ink",
+        default: "border-wine bg-wine text-paper hover:border-fore hover:bg-fore hover:text-page",
         outline:
-          "border-wine bg-transparent text-wine hover:bg-wine hover:text-paper",
+          "border-accent bg-transparent text-accent hover:bg-accent hover:text-page",
         ghost:
           "border-transparent bg-transparent text-wine hover:border-wine",
       },

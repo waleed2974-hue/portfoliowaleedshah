@@ -1,11 +1,21 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Design tokens. Use these names in components, never raw hex values. */
 @theme {
   --color-paper: #f3f5f8;
   --color-ink: #22121b;
   --color-wine: #7a1f3d;
   --color-sky: #9ad4f0; /* on dark or as a fill, never for text on paper */
+
+  /* These change with the mode. */
+  --color-page: #f3f5f8;
+  --color-fore: #22121b;
+  --color-sheet: #9ad4f0; /* large blocks of colour */
+  --color-on-sheet: #22121b;
+  --color-ground: #22121b; /* the skyline and the block under it */
+  --color-accent: #7a1f3d; /* links and errors */
   --color-muted: #5e5560;
   --color-line: #d5d9e0; /* rules only: too faint for form control borders */
 
@@ -20,12 +30,43 @@
 @layer base {
   :root {
     color-scheme: light;
-    --focus: var(--color-wine);
+    --focus: var(--color-accent);
+  }
+
+  /* Dark mode, for the public pages. The dashboard is always light. */
+  :root[data-theme="dark"]:not(:has([data-dashboard])) {
+    color-scheme: dark;
+    --color-page: #160a10;
+    --color-fore: #f3f5f8;
+    --color-sheet: #7a1f3d;
+    --color-on-sheet: #f3f5f8;
+    --color-ground: #35121f;
+    --color-accent: #9ad4f0;
+    --color-muted: #b9b0ba;
+    --color-line: #46343e;
+  }
+
+  html:has([data-dock]) {
+    scroll-padding-block: 1.5rem 5.5rem;
+  }
+
+  /* Room for the bar: under the page on phones, beside it on large screens. */
+  body:has([data-dock]) {
+    padding-block-end: 4rem;
+
+    @media (width >= 48rem) {
+      padding-block-end: 0;
+      padding-inline-start: 5.5rem;
+    }
+  }
+
+  [data-sheet] {
+    --focus: var(--color-on-sheet);
   }
 
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--color-page);
+    color: var(--color-fore);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -73,7 +114,7 @@
   min-height: 2.75rem;
   align-items: center;
   gap: 0.25rem;
-  color: var(--color-wine);
+  color: var(--color-accent);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
@@ -87,6 +128,121 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
+
+/*
+ * The sunset. --p is how far you have scrolled through it. --s is the time of
+ * day: 0 noon, 0.3 golden hour, 0.6 sunset, 1 night. Dark mode starts at sunset.
+ */
+.sunset {
+  --p: 0;
+  --s: var(--p);
+  --focus: var(--color-sky);
+  position: relative;
+  height: 210svh;
+
+  @media (prefers-reduced-motion: reduce) {
+    height: auto;
+  }
+}
+
+:root[data-theme="dark"] .sunset {
+  --s: calc(0.62 + 0.38 * var(--p));
+}
+
+.sunset-scene {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 4rem); /* the bar takes the rest on phones */
+  overflow: clip;
+
+  @media (width >= 48rem) {
+    height: 100svh;
+  }
+}
+
+.sunset-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.sunset-day {
+  background: linear-gradient(#7fc6ec, #9ad4f0 45%, #dbeff6);
+}
+
+.sunset-golden {
+  background: linear-gradient(#8db9d6, #edc79c 50%, #f8a552);
+  opacity: clamp(0, var(--s) / 0.3, 1);
+}
+
+.sunset-dusk {
+  background: linear-gradient(#4a2048, #a8324f 48%, #d9553c 74%, #ffa14a);
+  opacity: clamp(0, (var(--s) - 0.3) / 0.3, 1);
+}
+
+.sunset-night {
+  background: linear-gradient(#12070f, #36122d 50%, #8a2444);
+  opacity: clamp(0, (var(--s) - 0.62) / 0.38, 1);
+}
+
+.sunset-stars {
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.6px),
+    radial-gradient(#fff 0.8px, transparent 1.4px),
+    radial-gradient(#ffd9a8 1px, transparent 1.6px);
+  background-size:
+    173px 131px,
+    97px 113px,
+    239px 197px;
+  background-position:
+    20px 30px,
+    60px 80px,
+    110px 20px;
+  mask-image: linear-gradient(#000, transparent 65%);
+  opacity: clamp(0, (var(--s) - 0.75) * 3, 0.75);
+}
+
+/* Sinks behind the skyline, growing redder on the way down. */
+.sunset-sun {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: min(24vh, 38vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    #e2452b calc(clamp(0, var(--s) / 0.55, 1) * 100%),
+    #fff1b8
+  );
+  box-shadow: 0 0 12vh 3vh
+    color-mix(in srgb, #ff7a35 calc(var(--s) * 100%), rgb(255 241 184 / 0.7));
+  transform: translateY(calc(34svh + 62svh * var(--s)));
+}
+
+/*
+ * Dark on the day sky, pale on the evening sky. It switches at one point of the
+ * scroll, so it never rests on a grey in between.
+ * The top of the sky darkens first, so --turn is earlier for text up there.
+ */
+.sunset-text {
+  color: color-mix(
+    in srgb,
+    var(--color-paper) calc(clamp(0, (var(--s) - var(--turn, 0.52)) * 1000, 1) * 100%),
+    var(--color-ink)
+  );
+  transition: color 0.2s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.sunset-windows {
+  opacity: clamp(0, (var(--s) - 0.66) * 5, 1);
 }
 
 /*

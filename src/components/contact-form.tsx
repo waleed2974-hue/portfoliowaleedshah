@@ -46,7 +46,7 @@ export function ContactForm() {
   const error = (name: "name" | "email" | "message") => (
     <p
       id={`${name}-error`}
-      className="mt-1 font-semibold text-wine empty:hidden"
+      className="mt-1 font-semibold text-accent empty:hidden"
     >
       {state.errors?.[name]?.[0]}
     </p>
@@ -93,7 +93,7 @@ export function ContactForm() {
         options={{ theme: "light" }}
       />
 
-      <p role="alert" className="font-semibold text-wine empty:hidden">
+      <p role="alert" className="font-semibold text-accent empty:hidden">
         {state.message}
       </p>
       <Button type="submit" disabled={pending} className="justify-self-start">

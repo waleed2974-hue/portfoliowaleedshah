@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ArrowLeftRight } from "lucide-react";
+import { Skyline, Sunset } from "@/components/sunset";
 import { site } from "@/content/site";
 
 /**
@@ -62,30 +63,34 @@ export function Hero() {
   }
 
   return (
-    <section className="on-dark overflow-hidden bg-wine text-paper">
+    <Sunset>
       <div
         ref={root}
         dir={flipped ? "rtl" : "ltr"}
-        className="shell py-8 md:py-10"
+        className="flex min-h-0 flex-1 flex-col"
       >
-        <h1 className="hero-names flex flex-col text-[11vw] leading-[1.2] font-semibold tracking-tight md:text-[min(9vw,8.5rem)]">
-          <span data-mirror dir="ltr" className="hero-latin self-start">
+        <h1 className="shell flex min-h-0 flex-1 pt-6 font-semibold tracking-tight md:pt-8">
+          <span className="hero-names flex w-full flex-col justify-between">
+          <span data-mirror dir="ltr" className="hero-latin sunset-text [--turn:0.42] w-min self-start text-[27cqw] leading-[0.95] md:w-auto md:text-[min(15cqw,25svh)] md:leading-none">
             {site.name}
           </span>{" "}
           <span
             data-mirror
             lang="ar"
             dir="rtl"
-            className="hero-arabic self-end tracking-normal"
+            className="hero-arabic sunset-text self-end text-[23cqw] leading-[1.35] tracking-normal md:text-[min(15cqw,25svh)] md:leading-[1.25]"
           >
             {site.nameArabic}
           </span>
+          </span>
         </h1>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <Skyline />
+        <div className="bg-ground text-paper">
+          <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
           <p
             data-mirror
             dir="ltr"
-            className="text-xl font-semibold text-sky md:text-2xl"
+            className="text-xl font-semibold md:text-2xl"
           >
             {site.role}
           </p>
@@ -95,14 +100,15 @@ export function Hero() {
             dir="ltr"
             onClick={flip}
             aria-pressed={flipped}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border border-sky px-4 font-semibold text-sky transition-colors duration-200 hover:bg-sky hover:text-ink motion-reduce:transition-none"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border-2 border-current px-5 font-semibold transition-colors duration-200 hover:border-paper hover:bg-paper hover:text-ink motion-reduce:transition-none"
           >
             <ArrowLeftRight aria-hidden="true" size={18} />
             Flip
             <span className="sr-only"> this layout to read right to left</span>
           </button>
+          </div>
         </div>
       </div>
-    </section>
+    </Sunset>
   );
 }

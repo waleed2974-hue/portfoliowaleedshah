@@ -35,7 +35,7 @@ Give this file to a developer or an AI coding agent, and build it in the order i
 | `/contact` | Make contact easy | Form, email, WhatsApp, LinkedIn |
 | `/privacy` | Tell people what the form does | Data collected, why, how long it is kept |
 | `not-found` | Recover | Link back to the work |
-| `/admin` and below | Post and manage projects | Private. See section 8 |
+| `/admin` and below | Post and manage projects | Private, opened by "Sign in" in the menu. See section 8 |
 
 Not in version 1: blog, visitor accounts, testimonials, client logos, skill percentage bars.
 
@@ -49,6 +49,9 @@ Not in version 1: blog, visitor accounts, testimonials, client logos, skill perc
 | 4 | `arabic-english-social` | Arabic + English fashion campaign | Extend to 6 posts, have a native speaker check the Arabic |
 | 5 | `wood-pecko` | Wood Pecko: brand identity | Replace placeholder copy, show how the logo is built |
 | 6 | `dubai-property-launch` | Property launch with motion | New work: billboard, brochure, posts, 10-second ad |
+| 7 | `franklin` | Franklin: travel dashboard UI | Fix the wording on the orange card |
+
+`luxury-beauty`, `trackblaze` and `franklin` are live from `src/content/projects.ts`. A dashboard project with the same slug replaces the one there.
 
 Launch as soon as **three** are ready. Three finished projects beat six unfinished ones. Leave the others as drafts in the dashboard.
 
@@ -156,8 +159,10 @@ Taken from his own work: burgundy from Élora, blue from Cold Horizon.
 ### Layout
 
 - 12 columns on desktop, 4 on mobile, 20 px side margin on mobile.
-- Projects are not identical cards. Alternate full-width and offset images according to each piece's shape.
-- Corners: 0 px on artwork, 8 px on form controls.
+- Projects sit in a grid of three columns. The first is four times the size, so six fill the square. Covers are cropped to 4:3 there and shown whole in the case study.
+- Corners: 0 px on artwork, 8 px on form controls and buttons.
+- Very large headings, flat blocks of colour (`sheet`), and a project grid. No glass and no photo slider (removed 28 December 2026 at Waleed's request).
+- Light and dark modes. The first visit follows the device, then the choice is remembered. The dashboard is always light.
 - Avoid: gradient text, glass panels, glowing blobs, particle backgrounds, custom cursors, loading screens.
 
 ### Motion rules
@@ -165,6 +170,7 @@ Taken from his own work: burgundy from Élora, blue from Cold Horizon.
 | Where | What | Limit |
 |---|---|---|
 | Hero | The mirror movement | Once per visit |
+| Hero | The sun sets behind the skyline as you scroll | Off with reduced motion |
 | Project images | Short reveal on scroll | 0.6 s, once |
 | Links and buttons | Colour or underline change | 0.2 s |
 | Anywhere else | Nothing | |

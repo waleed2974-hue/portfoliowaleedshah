@@ -39,13 +39,14 @@ export default function PrivacyPage() {
         </p>
         <p>
           The website keeps one note in your browser, so the opening animation
-          plays only once. It is removed when you close the tab.
+          plays only once. It is removed when you close the tab. If you
+          switch between light and dark mode, your browser remembers that too.
         </p>
 
         <h2>Your data</h2>
         <p>
           To ask what I hold about you, or to have it deleted, write to{" "}
-          <a href={`mailto:${site.email}`} className="text-wine underline">
+          <a href={`mailto:${site.email}`} className="text-accent underline">
             {site.email}
           </a>
           .

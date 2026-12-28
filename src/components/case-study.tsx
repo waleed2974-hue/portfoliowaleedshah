@@ -26,10 +26,10 @@ export function CaseStudy({
 
   return (
     <main className="pb-16 md:pb-24">
-      <header className="shell pt-10 pb-10 md:pt-16 md:pb-14">
+      <header className="shell flex min-h-[70svh] flex-col justify-end pt-20 pb-10">
         <h1
           dir="auto"
-          className="max-w-[18ch] text-[clamp(2.25rem,6vw,5rem)] leading-[1.1] font-semibold tracking-tight"
+          className="max-w-[14ch] text-[clamp(2.75rem,9vw,9rem)] leading-none font-semibold tracking-tight"
         >
           {project.title}
         </h1>

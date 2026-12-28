@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Alexandria, IBM_Plex_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { ThemeScript } from "@/components/theme-toggle";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -32,7 +33,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f5f8",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f5f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#160a10" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,12 +44,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${alexandria.variable} ${plex.variable}`}
-      suppressHydrationWarning // the home page may add data-hero-seen
+      suppressHydrationWarning // scripts add data-theme and data-hero-seen
     >
       <body className="flex min-h-dvh flex-col">
+        <ThemeScript />
         <a
           href="#content"
-          className="sr-only min-h-11 items-center rounded-control bg-wine text-paper focus:not-sr-only focus:absolute focus:inline-flex focus:start-5 focus:top-3 focus:z-10 focus:px-4"
+          className="sr-only min-h-11 items-center rounded-control bg-wine text-paper focus:not-sr-only focus:absolute focus:inline-flex focus:start-5 focus:top-3 focus:z-30 focus:px-4"
         >
           Skip to content
         </a>
